@@ -1,0 +1,19 @@
+name: Décompresser le projet
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Décompresser et enregistrer
+        run: |
+          unzip -q coutiza-v1.zip -d /tmp/projet
+          rsync -a --exclude '.github' /tmp/projet/coutiza/ ./
+          git rm -q coutiza-v1.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Ajout du projet Coutiza"
+          git push
