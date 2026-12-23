@@ -1,0 +1,14 @@
+[project]
+name = "coutiza"
+version = "1.0.0"
+description = "Les registres de votre tontine sur un téléphone, prêts pour WhatsApp."
+requires-python = ">=3.10"
+dependencies = [
+    "flet==0.28.3",
+]
+
+[tool.flet]
+org = "com.coutiza"
+product = "Coutiza"
+company = "Coutiza"
+copyright = "Copyright (C) 2026 Coutiza"
